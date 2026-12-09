@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SahiNahi — Indian Movie & OTT Reviews, Sahi or Nahi</title>
+  <meta name="description" content="SahiNahi aggregates reviews of Indian movies and OTT shows. Every review is Sahi or Nahi; every score is the percentage of Sahi reviews." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="SahiNahi home">
+      <span class="brand-mark" aria-hidden="true">स</span>
+      <span class="brand-text">Sahi<em>Nahi</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#/">Home</a>
+      <a href="#/catalog">Catalog</a>
+      <a href="#/certified">Certified Sahi</a>
+    </nav>
+    <div class="account-area" id="accountArea"></div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p><strong>SahiNahi</strong> — Sahi means fresh, Nahi means rotten. Scores are the percentage of Sahi reviews.</p>
+    <p class="muted">Certified Sahi: critic score ≥ 75% and audience score ≥ 75%, backed by at least 10 critic and 50 audience reviews. Seed catalog scores are review aggregates stored in the app; your ratings update the audience score instantly.</p>
+  </footer>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="authClose" aria-label="Close">×</button>
+      <h2 id="authTitle">Sign in to rate</h2>
+      <p class="muted">Accounts live in your browser for this demo. Use the one-click demo account, or create your own.</p>
+      <button class="btn btn-primary btn-block" id="demoLoginBtn" type="button">Use demo account</button>
+      <div class="divider"><span>or</span></div>
+      <form id="authForm">
+        <label>Username
+          <input id="authUsername" name="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="e.g. cinephile_7" />
+        </label>
+        <label>Password
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="At least 4 characters" />
+        </label>
+        <p class="form-error" id="authError" role="alert"></p>
+        <div class="auth-actions">
+          <button class="btn btn-primary" type="submit" data-mode="login">Sign in</button>
+          <button class="btn btn-ghost" type="submit" data-mode="signup">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
